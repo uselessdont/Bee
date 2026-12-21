@@ -4,41 +4,68 @@
   <meta charset="UTF-8">
   <title>Bee</title>
   <style>
+    :root {
+      --bg: #000;
+      --accent: #ff7a00;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      background: #000;
+      background: var(--bg);
+      color: #141414;
       display: grid;
       place-items: center;
       min-height: 100vh;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow: hidden;
     }
+
+    main {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
     img {
-      max-width: 100%;
+      max-width: min(92vw, 900px);
       height: auto;
+      display: block;
+      filter: contrast(1.04);
+    }
+
+    .shard {
+      position: fixed;
+      font-size: 1px;
+      line-height: 1;
+      color: transparent;
+      user-select: all;
+      pointer-events: none;
     }
   </style>
 </head>
 <body>
-  <img
-    id="bee"
-    src="Bee.png"
-    alt="Bee"
-    data-2="MDAxMDExMTEgMDExMDExMTEgMDExMDAxMDEgMDExMDAxMDAgMDExMDEwMDEgMDExMTAxMTAgMDAxMDExMTEgMDExMTAxMTAgMDAxMTAwMTAgMDAxMTEwMDEgMDAxMTAwMTEgMDAxMTAxMTEgMDAxMTAwMTEgMDAxMTEwMDEgMDAxMTAxMDAgMDAxMTAxMTEgMDAxMTEwMDEgMDAxMTAwMTAgMDAxMTEwMDAg"
-    data-0="MDExMDExMTEgMDExMTAxMDAgMDExMDEwMTEgMDExMDEwMDEgMDExMTAxMDAgMDAxMDExMTAgMDExMTAxMTEgMDExMTAxMTEgMDExMTAxMTEgMDAxMDExMTEgMDAxMDExMTEgMDExMTEwMTAgMDExMTAwMTEgMDExMTAwMDAgMDExMTAxMDAgMDExMTAxMDAgMDExMDEwMDA="
-    data-3="MDAxMTAxMDAgMDAxMTAxMDEgMDAxMTAxMTAgMDAxMTAwMTEgMDAxMTAxMTEgMDAxMTAxMDEgMDAxMTAwMTEgMDAxMTAxMTEgMDAxMTAwMDAgMDAxMTAxMTAgMDAxMTEwMDEgMDAxMTAxMTEgMDAxMTAwMDEgMDAxMTAwMDAgMDAxMTAxMDEgMDAxMTAwMDEgMDAxMTAwMTAgMDAxMTAxMTEgMDAxMTAxMTEg"
-    data-1="MDAxMTAwMTAgMDAxMTAwMDAgMDAxMTAwMTAgMDExMTAwMTAgMDExMDAxMDEgMDExMTAwMTEgMDExMTAxMDEgMDExMTAwMTEgMDExMDAxMDEgMDExMDEwMTEgMDExMDAwMDEgMDExMDEwMTAgMDEwMDAwMDAgMDAxMDExMTEgMDExMDExMDEgMDExMDExMTEgMDExMDAwMTEgMDAxMDExMTAgMDExMDEwMTEg"
-  >
+  <main>
+    <img
+      id="bee"
+      src="Bee.png"
+      alt="3301"
+      data-2024-11-03="MDAxMDExMTEgMDExMDExMTEgMDExMDAxMDEgMDExMDAxMDAgMDExMDEwMDEgMDExMTAxMTAgMDAxMDExMTEgMDExMTAxMTAgMDAxMTAwMTAgMDAxMTEwMDEgMDAxMTAwMTEgMDAxMTAxMTEgMDAxMTAwMTEgMDAxMTEwMDEgMDAxMTAxMDAgMDAxMTAxMTEgMDAxMTEwMDEgMDAxMTAwMTAgMDAxMTEwMDAg"
+      data-2019-04-17="MDExMDExMTEgMDExMTAxMDAgMDExMDEwMTEgMDExMDEwMDEgMDExMTAxMDAgMDAxMDExMTAgMDExMTAxMTEgMDExMTAxMTEgMDExMTAxMTEgMDAxMDExMTEgMDAxMDExMTEgMDExMTEwMTAgMDExMTAwMTEgMDExMTAwMDAgMDExMTAxMDAgMDExMTAxMDAgMDExMDEwMDA="
+      data-2026-08-22="MDAxMTAxMDAgMDAxMTAxMDEgMDAxMTAxMTAgMDAxMTAwMTEgMDAxMTAxMTEgMDAxMTAxMDEgMDAxMTAwMTEgMDAxMTAxMTEgMDAxMTAwMDAgMDAxMTAxMTAgMDAxMTEwMDEgMDAxMTAxMTEgMDAxMTAwMDEgMDAxMTAwMDAgMDAxMTAxMDEgMDAxMTAwMDEgMDAxMTAwMTAgMDAxMTAxMTEgMDAxMTAxMTEg"
+      data-2021-01-09="MDAxMTAwMTAgMDAxMTAwMDAgMDAxMTAwMTAgMDExMTAwMTAgMDExMDAxMDEgMDExMTAwMTEgMDExMTAxMDEgMDExMTAwMTEgMDExMDAxMDEgMDExMDEwMTEgMDExMDAwMTAgMDExMDEwMTAgMDEwMDAwMDAgMDAxMDExMTEgMDExMDExMDEgMDExMDExMTEgMDExMDAwMTEgMDAxMDExMTAgMDExMDEwMTEg"
+      data-2018-06-01="MDAxMTAxMTAgMDExMTAwMTEgMDAxMTAxMDAgMDAxMTAxMDEgMDAxMTAxMTEgMDAxMTAxMTAgMDAxMTAwMTAgMDAxMTEwMDEg"
+      data-2025-12-31="MDExMDAxMTEgMDExMTAxMDAgMDAxMTAwMTEgMDAxMTAxMDEgMDAxMTAxMTAgMDAxMTAwMDAgMDAxMTAxMTAgMDAxMTAxMTEg"
+    >
+  </main>
 
-  <script>
-    const el = document.getElementById("bee");
-    const order = [3, 2, 1, 0];
-    const b64 = order.map((i) => el.dataset[i]).join("");
-    const binary = atob(b64).trim();
-    const reversed = binary
-      .split(/\s+/)
-      .map((byte) => String.fromCharCode(parseInt(byte, 2)))
-      .join("");
-    const url = [...reversed].reverse().join("");
-    console.log(url);
-  </script>
+  <span class="shard" data-decoy="1">aHR0cHM6Ly9leGFtcGxlLmNvbS9ub3RoaW5n</span>
+  <span class="shard" data-decoy="2">dmlkZW8vMDAwMDAwMDAwMDAwMDAwMDAwMA==</span>
+
+  <!-- 4 real dates out of 6. Order is not chronological. -->
 </body>
 </html>
